@@ -24,14 +24,14 @@ export const AuthProvider = ({ children }) => {
     const data = response.data;
 
     // Backend returns { token, id, username, email, role, ... }
-    const userData = {
-      id: data.id,
-      username: data.username,
-      email: data.email,
-      role: data.role,
-      firstName: data.firstName,
-      lastName: data.lastName,
-    };
+   const userData = {
+  id: data.id,
+  username: data.username,
+  email: data.email,
+  role: (data.role || "").toUpperCase(), // ← យកតែមួយបន្ទាត់នេះ
+  firstName: data.firstName,
+  lastName: data.lastName,
+};
 
     localStorage.setItem("token", data.token);
     localStorage.setItem("user", JSON.stringify(userData));
@@ -66,7 +66,7 @@ export const AuthProvider = ({ children }) => {
     return response.data;
   };
 
-  const isAdmin = () => user?.role === "ADMIN";
+const isAdmin = () => user?.role?.toUpperCase().includes("ADMIN");
 
   const value = {
     user,
