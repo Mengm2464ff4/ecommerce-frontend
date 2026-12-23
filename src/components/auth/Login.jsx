@@ -114,11 +114,7 @@ export default function Login() {
     try {
       setLoading(true);
       const loggedInUser = await login(form);
-         if (loggedInUser?.role?.toUpperCase().includes("ADMIN")) {
-         navigate("/admin");
-      } else {
-         navigate("/");
-      }
+      navigate("/admin");
     } catch (err) {
       setServerError(
         err.response?.data?.message || "Login failed. Check your credentials.",
