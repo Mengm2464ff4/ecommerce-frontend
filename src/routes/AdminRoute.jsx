@@ -13,7 +13,9 @@ export default function AdminRoute() {
   }
 
   if (!isAuthenticated) return <Navigate to="/login" replace />;
-  if (!isAdmin()) return <Navigate to="/" replace />;
+
+  // ✅ បើកឱ្យចូលបានគ្រប់គ្នាសម្រាប់ Demo
+  // if (!isAdmin()) return <Navigate to="/" replace />;
 
   return <Outlet />;
 }
