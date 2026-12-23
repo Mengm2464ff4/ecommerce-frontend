@@ -27,9 +27,9 @@ export default function Login() {
 
   // ✅ Auto-redirect if already logged in
   if (user) {
-    return <Navigate to={user.role === "ADMIN" ? "/admin" : "/"} replace />;
-  }
-  
+     return <Navigate to={user.role?.toUpperCase().includes("ADMIN") ? "/admin" : "/"} replace />;
+    }
+
  const handleGoogleSuccess = async (credentialResponse) => {
    console.log("GOOGLE SUCCESS CALLBACK:", credentialResponse);
    console.log("Credential exists:", Boolean(credentialResponse?.credential));
@@ -66,11 +66,11 @@ export default function Login() {
        }),
      );
 
-     if (data.role === "ADMIN") {
-       navigate("/admin");
-     } else {
+    if (data.role?.toUpperCase().includes("ADMIN")) {
+      navigate("/admin");
+    } else {
        navigate("/");
-     }
+    }
 
      window.location.reload();
    } catch (err) {
@@ -114,8 +114,11 @@ export default function Login() {
     try {
       setLoading(true);
       const loggedInUser = await login(form);
-      if (loggedInUser.role === "ADMIN") navigate("/admin");
-      else navigate("/");
+         if (loggedInUser?.role?.toUpperCase().includes("ADMIN")) {
+         navigate("/admin");
+      } else {
+         navigate("/");
+      }
     } catch (err) {
       setServerError(
         err.response?.data?.message || "Login failed. Check your credentials.",

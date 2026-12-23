@@ -12,6 +12,9 @@ dist/
 dist-ssr/
 build/
 *.local
+target/
+*.jar
+*.war
 
 # ============================================
 # ENVIRONMENT

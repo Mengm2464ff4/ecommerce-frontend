@@ -389,7 +389,7 @@ export default function Navbar() {
                           </Link>
                         </div>
 
-                        {user?.role === "ADMIN" && (
+                        {user?.role?.toUpperCase().includes("ADMIN") && (
                           <>
                             <div className="border-t border-gray-100 dark:border-gray-800" />
                             <div className="py-1">
@@ -687,7 +687,7 @@ export default function Navbar() {
                         My Orders
                       </Link>
 
-                      {user?.role === "ADMIN" && (
+                      {user?.role?.toUpperCase().includes("ADMIN") && (
                         <Link
                           to="/admin"
                           onClick={closeDrawer}

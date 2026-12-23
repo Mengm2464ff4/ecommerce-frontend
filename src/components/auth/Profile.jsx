@@ -20,7 +20,7 @@ import {
   Heart,
   Sparkles,
   Award,
-  ArrowLeft, // 👈 Add this
+  ArrowLeft, 
 } from "lucide-react";
 import { useAuth } from "../../contexts/AuthContext";
 import api from "../../api/axios";
